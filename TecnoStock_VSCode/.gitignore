@@ -1,0 +1,14 @@
+
+# Archivos temporales
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Configuración local
+.env
+config.local.php
+
+# Copias de seguridad
+*.bak
+*.sql.zip

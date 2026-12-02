@@ -1,0 +1,32 @@
+TECNOSTOCK - ENTREGA CON DATOS DE DEMOSTRACIÓN
+
+ESTA ENTREGA INCLUYE
+- Proyecto PHP + MySQL completo.
+- Base de datos con 5 categorías, 10 productos y movimientos de ejemplo.
+- Login, registro, panel, productos, categorías y movimientos.
+- Productos compartidos entre las cuentas registradas: se almacenan en MySQL, no en la sesión.
+
+IMPORTANTE SOBRE LA BASE DE DATOS
+Si ya tenías TecnoStock instalado con la versión anterior, sí debes importar nuevamente el archivo database.sql actualizado desde phpMyAdmin.
+Antes de hacerlo, exporta una copia de seguridad de tu base de datos actual por precaución.
+El script actualizado usa INSERT IGNORE para agregar las categorías/productos de ejemplo sin borrar ni duplicar los registros existentes. No elimina tablas ni datos.
+
+INSTALACIÓN EN XAMPP
+1. Copia la carpeta a C:\xampp\htdocs\TecnoStock_XAMPP (o usa la carpeta entregada con ese nombre).
+2. Enciende Apache y MySQL.
+3. Abre http://localhost/phpmyadmin e importa database.sql.
+4. Revisa config.php: XAMPP suele usar localhost, base tecnostock, usuario root y contraseña vacía.
+5. Abre http://localhost/TecnoStock_XAMPP/.
+6. Regístrate con tu correo y contraseña. Verás los productos precargados.
+
+CUENTA DE DEMOSTRACIÓN
+Correo: demo@tecnostock.local
+Contraseña: Demo1234!
+
+VS CODE
+Abre esta carpeta TecnoStock_VSCode con Archivo > Abrir carpeta. Edita allí los archivos.
+Para ejecutar el proyecto, Apache debe servir la copia ubicada dentro de C:\xampp\htdocs.
+Si modificas el código en VS Code, asegúrate de trabajar directamente sobre la carpeta de htdocs o copiar los cambios a la carpeta de XAMPP.
+
+LOS PRODUCTOS NO DEBEN DESAPARECER AL CERRAR SESIÓN.
+Cerrar sesión solo termina la sesión del usuario. Los productos y movimientos permanecen guardados en MySQL.

@@ -1,0 +1,97 @@
+TECNOSTOCK - PLAN DE PRUEBAS MANUALES
+
+Ejecutar en XAMPP con la base database.sql importada y un usuario creado.
+Anotar resultado real (APROBADO / FALLIDO), fecha y evidencia/captura. No marcar aprobado sin ejecutar.
+
+P01 Registro válido:
+- Datos: nombre válido, correo nuevo y contraseña de 8 o más caracteres.
+- Esperado: usuario guardado, sesión iniciada y panel visible.
+
+P02 Registro con correo repetido:
+- Datos: registrar otra vez el mismo correo.
+- Esperado: mensaje de correo ya registrado; no crea duplicado.
+
+P03 Contraseñas diferentes:
+- Datos: clave y confirmación distintas.
+- Esperado: validación de navegador y rechazo en PHP.
+
+P04 Login correcto:
+- Datos: correo y contraseña de un usuario activo.
+- Esperado: redirección al panel.
+
+P05 Login incorrecto:
+- Datos: contraseña incorrecta.
+- Esperado: mensaje genérico; no permite acceso.
+
+P06 Acceso sin sesión:
+- Abrir directamente dashboard.php o productos.php sin iniciar sesión.
+- Esperado: redirección a login.php.
+
+P07 Producto válido:
+- Crear un producto con código único, categoría activa, precio no negativo y stock inicial.
+- Esperado: aparece en el listado; si stock inicial > 0, queda movimiento de entrada “Stock inicial”.
+
+P08 Código duplicado:
+- Crear otro producto con el mismo código.
+- Esperado: mensaje de código duplicado; no guarda el segundo producto.
+
+P09 Búsqueda:
+- Buscar por nombre, código y categoría.
+- Esperado: muestra coincidencias correspondientes.
+
+P10 Edición:
+- Cambiar nombre, precio, descripción o categoría.
+- Esperado: cambios guardados; stock se modifica mediante movimientos.
+
+P11 Desactivación:
+- Desactivar un producto.
+- Esperado: estado INACTIVO; permanece en la base y no se ofrece para nuevos movimientos.
+
+P12 Entrada:
+- Registrar entrada de 5 unidades.
+- Esperado: stock aumenta en 5 y movimiento queda en historial con usuario y fecha.
+
+P13 Salida válida:
+- Registrar salida menor o igual al stock.
+- Esperado: stock disminuye y movimiento queda registrado.
+
+P14 Salida superior al stock:
+- Intentar retirar más unidades que las disponibles.
+- Esperado: operación rechazada; stock no cambia y no se registra movimiento.
+
+P15 Stock bajo:
+- Dejar stock actual menor que stock mínimo.
+- Esperado: alerta visible en el panel y producto marcado en listado.
+
+P16 Cantidades inválidas:
+- Intentar cantidad cero, negativa o decimal.
+- Esperado: rechazo por validación.
+
+P17 Cerrar sesión:
+- Cerrar sesión y volver a abrir dashboard.php.
+- Esperado: acceso denegado y redirección al login.
+
+P18 Categoría usada:
+- Intentar desactivar una categoría que tenga productos.
+- Esperado: la categoría cambia a INACTIVA, pero los productos existentes se conservan. No se puede asignar a nuevos productos.
+
+Registro de resultados:
+Prueba | Resultado real | Evidencia | Observación
+P01     |               |          |
+P02     |               |          |
+P03     |               |          |
+P04     |               |          |
+P05     |               |          |
+P06     |               |          |
+P07     |               |          |
+P08     |               |          |
+P09     |               |          |
+P10     |               |          |
+P11     |               |          |
+P12     |               |          |
+P13     |               |          |
+P14     |               |          |
+P15     |               |          |
+P16     |               |          |
+P17     |               |          |
+P18     |               |          |

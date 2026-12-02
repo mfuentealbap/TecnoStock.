@@ -1,0 +1,46 @@
+TECNOSTOCK - ANÁLISIS BREVE DEL CASO
+
+1. Problema
+TecnoStock comercializa accesorios tecnológicos y registra sus productos en planillas. Esto ha provocado códigos duplicados, errores en cantidades disponibles y poca claridad sobre el stock real.
+
+2. Actor
+Encargado de inventario: administra productos, categorías y movimientos de existencias.
+
+3. Objetivo y alcance
+Construir una aplicación web local que centralice el catálogo y permita registrar, consultar, buscar, actualizar y desactivar productos, además de controlar entradas y salidas y alertar por stock bajo.
+
+4. Requerimientos funcionales implementados
+RF01: Registrar un usuario e iniciar/cerrar sesión.
+RF02: Crear categorías y activar/desactivar su estado.
+RF03: Registrar productos con código, nombre, categoría, descripción, precio, stock actual y stock mínimo.
+RF04: Listar productos activos.
+RF05: Buscar por nombre, código o categoría.
+RF06: Modificar precio, descripción, categoría, código y nombre.
+RF07: Desactivar productos sin borrarlos físicamente.
+RF08: Registrar entradas y salidas con observación.
+RF09: Actualizar stock automáticamente después de cada movimiento válido.
+RF10: Consultar historial con fecha, tipo, cantidad, producto y usuario responsable.
+RF11: Mostrar alerta cuando stock_actual sea menor que stock_minimo.
+
+5. Reglas de negocio
+RN01: Código de producto único.
+RN02: Precio, stock actual, stock mínimo y cantidad no negativos; la cantidad de movimiento debe ser mayor que cero.
+RN03: Cada movimiento conserva fecha, tipo, cantidad, producto y usuario.
+RN04: Una salida no puede dejar stock bajo cero.
+RN05: Productos con movimientos se desactivan, no se eliminan físicamente.
+RN06: El stock se actualiza automáticamente tras cada entrada/salida válida.
+
+6. Modelo de datos
+usuarios (PK id_usuario)
+categorias (PK id_categoria)
+productos (PK id_producto, FK id_categoria, código UNIQUE)
+movimientos (PK id_movimiento, FK id_producto, FK id_usuario)
+Relaciones: una categoría puede tener muchos productos; un producto puede tener muchos movimientos; un usuario puede registrar muchos movimientos.
+
+7. Trazabilidad
+- RF01: registro.php, login.php, logout.php.
+- RF02: categorias.php.
+- RF03-RF07: productos.php, producto_form.php, producto_estado.php.
+- RF08-RF10: movimiento_nuevo.php, movimientos.php.
+- RF11: dashboard.php y productos.php.
+- Persistencia: database.sql y config.php.

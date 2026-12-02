@@ -1,0 +1,24 @@
+GUION SUGERIDO PARA VIDEO INDIVIDUAL (MÁXIMO 5 MINUTOS)
+
+00:00-00:35 | Problema y solución
+“TecnoStock comercializa accesorios tecnológicos y necesitaba dejar atrás el registro en planillas, que provocaba códigos duplicados y diferencias en el stock. Desarrollé una aplicación web local en PHP y MySQL para administrar productos y controlar movimientos.”
+
+00:35-01:05 | Login y registro
+Mostrar registro de usuario, iniciar sesión y panel. Explicar que la contraseña se guarda con password_hash y se comprueba con password_verify. Mostrar que las páginas internas requieren sesión.
+
+01:05-02:00 | Categorías y productos
+Crear o mostrar categorías. Registrar un producto con código, nombre, categoría, descripción, precio, stock inicial y stock mínimo. Mostrar listado y buscar por nombre/código/categoría. Editar datos y desactivar un producto.
+
+02:00-03:10 | Movimientos y reglas
+Registrar una entrada y luego una salida. Mostrar el stock actualizado y el historial con fecha, tipo, cantidad, producto y usuario. Intentar una salida mayor al stock y explicar que PHP la rechaza para impedir stock negativo.
+
+03:10-04:00 | Alertas y base de datos
+Mostrar un producto bajo stock mínimo y la alerta. Abrir phpMyAdmin y explicar las tablas usuarios, categorias, productos y movimientos, sus claves primarias/foráneas y el código único.
+
+04:00-04:45 | Código
+Mostrar config.php (PDO), una consulta preparada, password_hash/password_verify, transacción del movimiento y validación JavaScript/PHP.
+
+04:45-05:00 | Cierre
+“Con esto se cubren las operaciones principales del MVP: autenticación, catálogo, búsqueda, edición, desactivación, movimientos, actualización de stock y alerta de stock bajo.”
+
+Consejo: graba una demostración real y breve, con datos de prueba ya preparados. No afirmes que una prueba pasó si no la ejecutaste.
